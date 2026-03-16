@@ -1,0 +1,91 @@
+Prompts used during this session:
+
+You are a Python automation engineer. Write a complete Playwright automation script in Python to scrape data from https://ekantipur.com
+
+Task Description
+Target Website: https://ekantipur.com
+Create a Playwright automation script in Python that performs the following:
+
+Task 1: Extract Entertainment News
+Navigate to the Entertainment (मनो रञ्जन) section and extract the top 5 news articles with the
+following data points:
+Field Description
+title The headline/title of the news article
+image_url URL of the post/thumbnail image (full URL)
+category The category/section label (e.g., "मनो रञ्जन", "बलि उड")
+author Author name (if available; use null if not found)
+
+Task 2: Extract Cartoon of the Day
+Locate and extract the "Cartoon of the Day" ("व्यंग्यचि त्र") section with:
+Field Description
+title The cartoon's title or caption
+image_url Direct URL to the cartoon image
+author The cartoonist's name
+
+{
+"entertainment_news": [
+{
+"title": "Article headline here",
+"image_url": "https://...",
+"category": "मनो रञ्जन",
+"author": "Author Name"
+},
+{
+"title": "Second article headline",
+"image_url": "https://...",
+"category": "बलि उड",
+"author": null
+}
+],
+"cartoon_of_the_day": {
+"title": "Cartoon title",
+"image_url": "https://...",
+"author": "Cartoonist Name"
+}
+}
+
+Helpful Playwright Methods (Python)
+
+Here are some Playwright methods you will likely need:
+# Navigation
+page.goto("https://example.com")
+page.click("a.nav-link")
+# Waiting for elements
+page.wait_for_selector(".article-card")
+page.wait_for_load_state("networkidle")
+# Selecting elements
+elements = page.query_selector_all(".news-item") # Multiple elements
+element = page.query_selector(".single-item") # Single element
+# Extracting data from single element
+text = element.text_content()
+href = element.get_attribute("href")
+src = element.query_selector("img").get_attribute("src")
+# Looping through elements
+cards = page.query_selector_all(".news-card")
+for card in cards:
+title = card.query_selector("h2").text_content()
+image = card.query_selector("img").get_attribute("src")
+# Handling missing elements safely
+author_el = card.query_selector(".author")
+author_name = author_el.text_content() if author_el else None
+# Using locators (recommended approach)
+page.locator(".news-card").first.click()
+titles = page.locator(".news-card h2").all_text_contents()
+
+
+Tips for Success
+1. Inspect the website first – Use browser DevTools (F12) to understand the HTML structure
+before writing code
+2. Start simple – Get one piece of data working before extracting everything
+3. Use headless=False – Watch the browser to debug issues visually
+4. Handle Nepali text – The website uses Nepali (Devanagari script); use
+ensure_ascii=False when writing JSON
+5. Check for lazy loading – Some images may load dynamically; you might need to scroll or
+wait
+6. Test incrementally – Use print() statements to verify each extraction step
+7. Use try/except blocks – Wrap element access in error handling for robustness
+
+- image_url is appearing null even though there are images.
+- category The category/section label (e.g., "मनो रञ्जन", "बलि उड")
+also make changes in the category section. it should properly label contents as entertainment or bolloywood
+
